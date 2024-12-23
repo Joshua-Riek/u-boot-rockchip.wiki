@@ -6,15 +6,21 @@ Source code is available on GitHub but packaged on [Launchpad](https://launchpad
 
 ## Building
 
-### Cross compile
-
+To compile for all boards:
 ```bash
-dpkg-buildpackage -a arm64 -d -b -nc -uc 
+dpkg-buildpackage -a arm64 -b -us 
+```
+
+To compile for a specific board:
+```
+dpkg-source --before-build .
+dpkg-buildpackage -a arm64 -us -d -T orangepi-5b-rk3588s 
+dpkg-source --after-build .
 ```
 
 ### Pbuilder
 
-```bash
+
 First, you need to set up pbuilder, a tool that creates a clean, minimal environment for the build. This ensures that the build will work everywhere and that it's not dependent on something unusual in your own environment.
 
 Install the following packages on your host system to setup pbuilder:
